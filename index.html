@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06080f">
+<title>استوديو بوسترات OSN</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/previews.css">
+</head>
+<body>
+<header>
+  <h1>استوديو بوسترات <span>OSN</span></h1>
+  <p>22 ستايلاً عالمياً مع معاينة لكل ستايل · 11 نوعاً · 4 مقاسات · برومبت جاهز للنسخ</p>
+</header>
+
+<div class="layout">
+<main>
+
+  <div class="card">
+    <h2>1) اختر الستايل (اضغط على النموذج)</h2>
+    <div class="chips" id="chips">
+      <button class="chip on" data-tag="all">الكل</button>
+      <button class="chip" data-tag="dark">داكن</button>
+      <button class="chip" data-tag="light">فاتح</button>
+      <button class="chip" data-tag="color">ملوّن</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <input type="hidden" id="style" value="cinematic">
+    <div class="hint">المعاينات تقريبية بالـ CSS لتعطيك فكرة عن روح الستايل. النتيجة الفعلية تظهر من مولّد الصور.</div>
+  </div>
+
+  <div class="card">
+    <h2>2) النوع والإعدادات</h2>
+    <label for="type">نوع البوستر</label>
+    <select id="type">
+      <option value="title">عنوان كبير فقط (مثل: برنامج التدريبات)</option>
+      <option value="list">قائمة اللاعبين</option>
+      <option value="xi">التشكيلة الأساسية</option>
+      <option value="training">برنامج التدريبات (بجدول)</option>
+      <option value="match">يوم المباراة</option>
+      <option value="result">نتيجة المباراة</option>
+      <option value="motd">رجل المباراة</option>
+      <option value="congrats">تهنئة</option>
+      <option value="register">فتح باب التسجيل</option>
+      <option value="quote">اقتباس / كلمة المدرب</option>
+      <option value="free">بوستر حر (إعلان / خبر)</option>
+    </select>
+
+    <label>لون التمييز</label>
+    <div class="swatches" id="swatches"></div>
+    <input type="hidden" id="accentHex" value="#2a5bff">
+    <input type="hidden" id="accentName" value="royal blue">
+    <div class="note" id="fixedNote"></div>
+
+    <div class="row3">
+      <div>
+        <label for="ratio">مقاس الصورة</label>
+        <select id="ratio">
+          <option value="3:4">3:4 (1080×1440)</option>
+          <option value="4:5">4:5 (1080×1350)</option>
+          <option value="9:16">9:16 ستوري (1080×1920)</option>
+          <option value="1:1">1:1 مربع (1080×1080)</option>
+        </select>
+      </div>
+      <div>
+        <label for="logo">حجم اللوغو</label>
+        <select id="logo">
+          <option value="m">متوسط</option>
+          <option value="l" selected>كبير</option>
+          <option value="xl">كبير جداً</option>
+        </select>
+      </div>
+      <div>
+        <label for="visual">العنصر البصري</label>
+        <select id="visual">
+          <option value="none">بدون صور أشخاص</option>
+          <option value="space">مساحة لصورة لاعب لاحقاً</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row3">
+      <div><label for="club">اسم النادي</label><input type="text" id="club" value="نادي أولمبي الرياضي ندرومة"></div>
+      <div><label for="cat">الفئة</label><input type="text" id="cat" value="U10"></div>
+      <div><label for="season">الموسم</label><input type="text" id="season" value="2026 / 2027"></div>
+    </div>
+
+    <label for="mode">طريقة النص داخل الصورة</label>
+    <select id="mode">
+      <option value="full">كتابة كل النص داخل الصورة (المولّد يكتب الأسماء)</option>
+      <option value="empty">ترك مساحات فارغة (أضيف النص لاحقاً في Canva)</option>
+    </select>
+    <div class="hint">الخيار الثاني أضمن للنصوص الطويلة، لأن مولّدات الصور تخطئ كثيراً في الحروف العربية.</div>
+  </div>
+
+  <div class="card">
+    <h2>3) المحتوى (كل الحقول اختيارية)</h2>
+
+    <div class="group" data-type="title">
+      <label for="ti_title">العنوان الكبير</label>
+      <input type="text" id="ti_title" value="برنامج التدريبات">
+      <label for="ti_hl">الكلمة المميّزة بلون التمييز (اختياري)</label>
+      <input type="text" id="ti_hl" value="التدريبات">
+      <label for="ti_sub">سطر صغير تحت العنوان (اختياري)</label>
+      <input type="text" id="ti_sub" value="">
+      <label for="ti_foot">سطر أسفل البوستر (اختياري)</label>
+      <input type="text" id="ti_foot" value="">
+      <div class="hint">بوستر فيه اللوغو والعنوان الضخم فقط، لتضيف التفاصيل لاحقاً في Canva.</div>
+    </div>
+
+    <div class="group" data-type="list">
+      <label for="l_sub">العبارة تحت العنوان</label>
+      <input type="text" id="l_sub" value="بعد عملية الانتقاء">
+      <label for="l_players">اللاعبون (اسم في كل سطر)</label>
+      <textarea id="l_players" style="min-height:200px">قداوي محمد
+عامر يونس
+معتوق ادريس
+لسن ناصر ادم
+بكوش ياسين
+جلال محمد
+محمودي بلال
+حمزي موسى
+وافي ياسين
+حشيد اسلام
+هامل سراج
+بوفليقة مصطفى
+عجاج ياسين
+ناصر اياد
+دحو لحسن
+بوزبيبة امين
+بن كعبة محمد
+سعيدي محمد
+سرحان ايمن
+عثماني ياسر
+حشيد امير
+غرناطي براهيم
+برونة عمران
+مختاري محمد ادم
+رحاوي ياسين
+رحاوي معاذ
+حمومي محمد
+دخيسي ياسين
+بن جبور اسحاق</textarea>
+      <label for="l_gk">حراس المرمى (اسم في كل سطر)</label>
+      <textarea id="l_gk">مصطفاوي معاذ
+بوعزة لؤي
+غفور رشيد
+عنابي محمد يونس</textarea>
+      <div class="row">
+        <div>
+          <label for="l_cols">عدد الأعمدة</label>
+          <select id="l_cols"><option>2</option><option selected>3</option><option>4</option></select>
+        </div>
+        <div class="check"><input type="checkbox" id="l_num" checked><span>ترقيم الأسماء</span></div>
+      </div>
+    </div>
+
+    <div class="group" data-type="xi">
+      <label for="x_opp">الخصم (اختياري)</label>
+      <input type="text" id="x_opp" value="">
+      <label for="x_players">التشكيلة الأساسية (اسم في كل سطر)</label>
+      <textarea id="x_players" placeholder="11 لاعباً، سطر لكل لاعب"></textarea>
+      <label for="x_subs">البدلاء (اسم في كل سطر)</label>
+      <textarea id="x_subs"></textarea>
+      <label for="x_form">طريقة اللعب (اختياري)</label>
+      <input type="text" id="x_form" value="" placeholder="مثال: 4-3-3">
+    </div>
+
+    <div class="group" data-type="training">
+      <label for="t_title">العنوان</label>
+      <input type="text" id="t_title" value="برنامج التدريبات">
+      <label for="t_rows">الحصص (سطر لكل حصة، افصل بـ | )</label>
+      <textarea id="t_rows">السبت | 15:00 | الملعب البلدي
+الثلاثاء | 15:00 | الملعب البلدي</textarea>
+      <div class="hint">الصيغة: اليوم | التوقيت | المكان</div>
+      <label for="t_note">ملاحظة أسفل الجدول (اختياري)</label>
+      <input type="text" id="t_note" value="الحضور قبل 15 دقيقة من بداية الحصة">
+    </div>
+
+    <div class="group" data-type="match">
+      <div class="row">
+        <div><label for="m_home">الفريق الأول</label><input type="text" id="m_home" value="أولمبي الرياضي ندرومة"></div>
+        <div><label for="m_away">الفريق الثاني</label><input type="text" id="m_away" value=""></div>
+      </div>
+      <div class="row3">
+        <div><label for="m_date">التاريخ</label><input type="text" id="m_date" value=""></div>
+        <div><label for="m_time">التوقيت</label><input type="text" id="m_time" value=""></div>
+        <div><label for="m_venue">الملعب</label><input type="text" id="m_venue" value=""></div>
+      </div>
+      <label for="m_comp">البطولة / الجولة</label>
+      <input type="text" id="m_comp" value="">
+    </div>
+
+    <div class="group" data-type="result">
+      <div class="row">
+        <div><label for="r_home">الفريق الأول</label><input type="text" id="r_home" value="أولمبي الرياضي ندرومة"></div>
+        <div><label for="r_away">الفريق الثاني</label><input type="text" id="r_away" value=""></div>
+      </div>
+      <div class="row">
+        <div><label for="r_hs">أهداف الفريق الأول</label><input type="text" id="r_hs" value=""></div>
+        <div><label for="r_as">أهداف الفريق الثاني</label><input type="text" id="r_as" value=""></div>
+      </div>
+      <label for="r_comp">البطولة / الجولة</label>
+      <input type="text" id="r_comp" value="">
+      <label for="r_foot">عبارة أسفل البوستر (اختياري)</label>
+      <input type="text" id="r_foot" value="">
+    </div>
+
+    <div class="group" data-type="motd">
+      <label for="o_name">اسم اللاعب</label>
+      <input type="text" id="o_name" value="">
+      <label for="o_info">تفاصيل (سطر لكل نقطة، مثل: هدفان، تمريرة حاسمة)</label>
+      <textarea id="o_info" style="min-height:70px"></textarea>
+      <label for="o_match">المباراة (اختياري)</label>
+      <input type="text" id="o_match" value="">
+    </div>
+
+    <div class="group" data-type="congrats">
+      <label for="c_title">العنوان</label>
+      <input type="text" id="c_title" value="مبروك">
+      <label for="c_name">الاسم / المناسبة</label>
+      <input type="text" id="c_name" value="">
+      <label for="c_msg">الرسالة (سطر لكل فقرة)</label>
+      <textarea id="c_msg" style="min-height:80px"></textarea>
+    </div>
+
+    <div class="group" data-type="register">
+      <label for="g_title">العنوان</label>
+      <input type="text" id="g_title" value="فتح باب التسجيل">
+      <label for="g_cats">الفئات (سطر لكل فئة)</label>
+      <textarea id="g_cats" style="min-height:80px" placeholder="U8 | مواليد 2018&#10;U10 | مواليد 2016"></textarea>
+      <label for="g_info">معلومات (سطر لكل نقطة: التاريخ، المكان، الوثائق...)</label>
+      <textarea id="g_info" style="min-height:80px"></textarea>
+      <label for="g_phone">رقم الهاتف (اختياري)</label>
+      <input type="text" id="g_phone" value="">
+    </div>
+
+    <div class="group" data-type="quote">
+      <label for="q_text">النص</label>
+      <textarea id="q_text" style="min-height:80px"></textarea>
+      <label for="q_author">القائل (اختياري)</label>
+      <input type="text" id="q_author" value="">
+    </div>
+
+    <div class="group" data-type="free">
+      <label for="f_title">العنوان</label>
+      <input type="text" id="f_title" value="">
+      <label for="f_hl">الكلمة المميّزة بلون التمييز (اختياري)</label>
+      <input type="text" id="f_hl" value="">
+      <label for="f_sub">العبارة تحت العنوان (اختياري)</label>
+      <input type="text" id="f_sub" value="">
+      <label for="f_body">النص الرئيسي (سطر لكل نقطة)</label>
+      <textarea id="f_body"></textarea>
+      <label for="f_foot">عبارة أسفل البوستر (اختياري)</label>
+      <input type="text" id="f_foot" value="">
+    </div>
+
+    <div style="margin-top:18px;padding-top:12px;border-top:1px dashed var(--line)">
+      <label for="extra">محتوى حر إضافي (اختياري)</label>
+      <textarea id="extra" placeholder="أي نص تريد ظهوره في البوستر، سطر لكل فقرة. يُضاف إلى أي نوع."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4) البرومبت النهائي</h2>
+    <textarea id="out" readonly></textarea>
+    <div class="btns">
+      <button class="primary" id="gen">تحديث البرومبت</button>
+      <button class="alt" id="copy">نسخ البرومبت</button>
+      <button class="ghost" id="download">تنزيل .txt</button>
+    </div>
+    <div id="msg"></div>
+    <div class="hint">أرسل البرومبت مع صورة اللوغو الحقيقية. راجع الأسماء في الصورة الناتجة قبل النشر.</div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>تعديل الثيم الثابت (للمتقدمين)</summary>
+      <textarea id="theme"></textarea>
+      <div class="hint">تغيير الستايل أو اللون أو المقاس أو اللوغو يعيد كتابة هذا الثيم تلقائياً.</div>
+      <div class="btns"><button class="ghost" id="resetTheme">استرجاع الثيم الأصلي</button></div>
+    </details>
+  </div>
+
+</main>
+
+<aside class="side">
+  <div class="card">
+    <p class="live-title">معاينة مباشرة: <span id="liveName"></span></p>
+    <div id="livePreview"></div>
+    <div class="hint" style="text-align:center">تتغير مع النوع واللون والمقاس والنص</div>
+  </div>
+  <div class="card">
+    <p class="live-title">شعار النادي (للمعاينة فقط)</p>
+    <div class="logo-up">
+      <input type="file" id="logoFile" accept="image/*">
+      <button class="ghost" id="logoClear" type="button">حذف</button>
+    </div>
+    <div class="hint">الصورة تبقى في جهازك ولا تُرفع إلى أي مكان.</div>
+    <div class="btns"><button class="alt" id="copy2" type="button">نسخ البرومبت</button></div>
+  </div>
+</aside>
+</div>
+
+<script src="js/styles.js"></script>
+<script src="js/prompt.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

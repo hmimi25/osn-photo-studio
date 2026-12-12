@@ -1,0 +1,15 @@
+{
+  "name": "استوديو بوسترات OSN",
+  "short_name": "OSN Posters",
+  "description": "مولّد برومبت بوسترات النادي بعشرات الستايلات العالمية",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#06080f",
+  "theme_color": "#06080f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
